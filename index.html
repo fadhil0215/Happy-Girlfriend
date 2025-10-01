@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>PinkSoft — Landing Page</title>
+  <meta name="description" content="Landing page responsif dengan desain pink soft, animasi halus, dan elemen lengkap dalam 1 file (HTML+CSS+JS)." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink: #ff6fa3; --pink-soft: #ffd7e6; --pink-softer: #ffeaf2; --hot-pink: #ff2d78; --bg: #fff9fb; --text: #2a2a2a; --muted: #6b6b6b; --card: #ffffff; --shadow: 0 10px 30px rgba(255, 105, 150, .18); --radius: 22px; --radius-lg: 28px; --maxw: 1200px;
+      --grad: radial-gradient(1200px 600px at 10% -10%, rgba(255,111,163,.25), transparent 60%), radial-gradient(800px 500px at 90% 0%, rgba(255,215,230,.9), transparent 60%), linear-gradient(180deg, #fff9fb 0%, #fff 100%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{ margin:0; font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--text); background: var(--grad); overflow-x:hidden; }
+    .nav-wrap{ position:sticky; top:0; z-index:50; backdrop-filter: saturate(180%) blur(14px); }
+    .nav{ max-width: var(--maxw); margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:18px; }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; }
+    .brand .logo{ width:36px; height:36px; border-radius:12px; background: linear-gradient(135deg, var(--pink), var(--hot-pink)); box-shadow: var(--shadow); position:relative; overflow:hidden; }
+    .brand .logo:after{ content:""; position:absolute; inset:0; background: radial-gradient(120% 120% at -10% -10%, rgba(255,255,255,.55), transparent 40%); }
+    .nav ul{ list-style:none; margin:0 0 0 auto; padding:0; display:flex; gap:20px; align-items:center; }
+    .nav a{ text-decoration:none; color:#333; font-weight:500; padding:10px 12px; border-radius:14px; }
+    .nav a:hover{ background:var(--pink-softer); color:#111; }
+    .progress{ position:fixed; top:0; left:0; height:3px; width:0; background: linear-gradient(90deg, var(--hot-pink), var(--pink)); z-index:60; }
+    .hero{ max-width: var(--maxw); margin:0 auto; padding: 80px 20px 60px; display:grid; grid-template-columns: 1.12fr 0.88fr; gap:40px; align-items:center; min-height: 86vh; position:relative; }
+    .blob{ position:absolute; width:520px; height:520px; border-radius:50%; filter: blur(70px); background: radial-gradient(circle at 30% 30%, rgba(255,111,163,.55), rgba(255,215,230,.6)); z-index:-1; animation: float 12s ease-in-out infinite; }
+    .blob.b2{ left:auto; right:-100px; top:100px; background: radial-gradient(circle at 70% 40%, rgba(255,111,163,.45), rgba(255,234,242,.9)); animation-delay: -4s; }
+    .blob.b1{ left:-120px; top:-60px; }
+    .hero h1{ font-size: clamp(36px, 4.8vw, 64px); line-height:1.07; margin:0 0 12px; }
+    .hero p{ font-size: clamp(16px, 2.1vw, 20px); color:var(--muted); margin:0 0 28px; }
+    .btns{ display:flex; gap:14px; flex-wrap:wrap; }
+    .btn{ padding:12px 18px; border-radius:16px; font-weight:600; border:2px solid transparent; text-decoration:none; display:inline-flex; align-items:center; gap:10px; }
+    .btn.primary{ background:linear-gradient(135deg, var(--pink), var(--hot-pink)); color:#fff; box-shadow: var(--shadow); }
+    .btn.primary:hover{ transform: translateY(-2px); box-shadow:0 14px 40px rgba(255,45,120,.35); }
+    .btn.ghost{ background:#fff; border-color: var(--pink-soft); color:#333; }
+    .btn.ghost:hover{ background: var(--pink-softer); }
+    .hero-card{ background:rgba(255,255,255,.75); border:1px solid rgba(255,111,163,.22); border-radius: var(--radius-lg); padding:20px; box-shadow: var(--shadow); backdrop-filter: blur(8px); transform-style: preserve-3d; perspective: 800px; position:relative; }
+    .hero-card .tag{ position:absolute; top:16px; left:16px; padding:8px 12px; font-size:12px; border-radius:999px; background:var(--pink-softer); border:1px solid var(--pink-soft); z-index: 2; }
+    .glowing-photo-wrapper { position: relative; width: 100%; aspect-ratio: 9/11; display: grid; place-items: center; }
+    .glowing-photo-wrapper::after { content: ''; position: absolute; inset: -6px; background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000); border-radius: 26px; z-index: -1; animation: rgb-glow 4s linear infinite; }
+    .glowing-photo-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; position: relative; z-index: 1; }
+    @keyframes rgb-glow { 0% { filter: blur(18px) hue-rotate(0deg); } 100% { filter: blur(18px) hue-rotate(360deg); } }
+    section{ padding: 80px 20px; }
+    .wrap{ max-width: var(--maxw); margin:0 auto; }
+    .sec-head{ text-align:center; margin-bottom:36px; }
+    .sec-eyebrow{ display:inline-block; font-size:12px; letter-spacing:1.2px; text-transform:uppercase; background:var(--pink-softer); padding:8px 12px; border-radius:999px; border:1px solid var(--pink-soft); }
+    .sec-title{ font-size: clamp(28px, 4vw, 42px); margin:14px 0 10px; }
+    .sec-desc{ color:var(--muted); max-width:720px; margin:0 auto; }
+    .grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:22px; }
+    .card{ background:var(--card); border:1px solid rgba(255,111,163,.18); border-radius: var(--radius); padding:22px; box-shadow: var(--shadow); position:relative; overflow:hidden; transition: transform .25s ease, box-shadow .25s ease; }
+    .card:hover{ transform: translateY(-6px); box-shadow:0 18px 54px rgba(255,45,120,.25); }
+    .icon{ width:46px; height:46px; display:grid; place-items:center; border-radius:14px; background: linear-gradient(135deg, var(--pink), var(--hot-pink)); color:#fff; box-shadow: var(--shadow); }
+    .card h3{ margin:16px 0 8px; font-size:20px; }
+    .card p{ margin:0; color:var(--muted); }
+    .showcase{ background: linear-gradient(180deg, #fff, #fff6fb); border-top:1px solid var(--pink-soft); border-bottom:1px solid var(--pink-soft); }
+    .carousel{ position:relative; overflow:hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+    .track{ display:flex; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .slide{ min-width:100%; aspect-ratio: 16/9; display:grid; place-items:center; font-size: clamp(22px, 4vw, 32px); font-weight:700; color:#fff; }
+    .s1{ background: linear-gradient(135deg, #ff7aaa, #ff2d78);} .s2{ background: linear-gradient(135deg, #ff9fbd, #ff6fa3);} .s3{ background: linear-gradient(135deg, #ffc2d6, #ff7aaa);}
+    .dots{ display:flex; gap:8px; justify-content:center; margin-top:12px; }
+    .dot{ width:10px; height:10px; border-radius:999px; background:#ffd7e6; border:1px solid #ffb0ca; cursor:pointer; }
+    .dot.active{ background:#ff2d78; }
+    #puzzle-section .sec-head { margin-bottom: 20px; }
+    #start-puzzle-btn { background: linear-gradient(135deg, var(--pink), var(--hot-pink)); color: #fff; box-shadow: var(--shadow); padding: 12px 24px; border-radius: 16px; font-weight: 600; border: none; cursor: pointer; font-size: 16px; transition: transform 0.2s, box-shadow 0.2s; }
+    #start-puzzle-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,45,120,.35); }
+    #give-up-btn { display: none; background: #fff; color: var(--muted); border: 2px solid var(--pink-soft); padding: 8px 16px; border-radius: 14px; font-weight: 600; cursor: pointer; margin-top: 16px; }
+    #give-up-btn:hover { background: var(--pink-softer); }
+    .puzzle-area { display: none; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 40px; margin-top: 20px; }
+    .puzzle-area.active { display: flex; }
+    .puzzle-pieces-wrapper, .puzzle-board-wrapper { padding: 20px; background: var(--card); border: 1px solid rgba(255,111,163,.22); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+    .puzzle-pieces-wrapper h3, .puzzle-board-wrapper h3 { text-align: center; margin-top: 0; color: var(--text); }
+    #pieces-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 330px; height: 330px; border: 2px dashed var(--pink-soft); padding: 10px; border-radius: var(--radius); }
+    #board { display: grid; grid-template-columns: repeat(3, 1fr); width: 300px; height: 300px; position: relative; }
+    .puzzle-piece { width: 100px; height: 100px; position: relative; cursor: grab; transition: transform 0.2s, box-shadow 0.2s; }
+    .puzzle-piece img { position: absolute; width: 300px; height: 300px; pointer-events: none; }
+    .puzzle-piece:active { cursor: grabbing; transform: scale(1.1); box-shadow: 0 8px 25px rgba(0,0,0,0.2); z-index: 100; }
+    .placeholder { width: 100px; height: 100px; }
+    .dragging { opacity: 0.5; }
+    .over { background-color: var(--pink-softer); }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
+    .modal-content { background-color: #fff; margin: auto; padding: 30px; border-radius: var(--radius-lg); text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2); animation: modal-pop 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    @keyframes modal-pop { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-content h2 { color: var(--hot-pink); margin-top: 0; }
+    .modal-btn { margin-top: 20px; background: linear-gradient(135deg, var(--pink), var(--hot-pink)); color: #fff; box-shadow: var(--shadow); padding: 10px 20px; border-radius: 14px; font-weight: 600; border: none; cursor: pointer; }
+    #galeri-kenangan { background: linear-gradient(180deg, #fff, #fff9fb); }
+    .gallery-game-container { display: grid; grid-template-columns: 250px 1fr; gap: 30px; align-items: flex-end; min-height: 500px; }
+    .photo-box-area { text-align: center; }
+    .photo-box { width: 150px; height: 120px; background-color: #d2a57a; border: 5px solid #b58960; border-bottom-width: 15px; position: relative; margin: 0 auto; display: grid; place-items: center; }
+    .photo-box:before, .photo-box:after { content: ''; position: absolute; background-color: #b58960; width: 50%; height: 15px; top: -15px; }
+    .photo-box:before { left: 0; transform: skewX(30deg); }
+    .photo-box:after { right: 0; transform: skewX(-30deg); }
+    .photo-box-label { margin-top: 10px; font-weight: 600; color: var(--muted); }
+    .photo-item { width: 120px; height: 140px; background-color: #fff; border: 1px solid #eee; padding: 8px 8px 20px 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: grab; position: absolute; transform-origin: center center; transition: transform .2s ease, opacity .2s ease; }
+    .photo-item .photo-img { width: 100%; height: 100%; background-size: cover; background-position: center; background-color: #f0f0f0; }
+    .photo-item.dragging { opacity: 0.6; transform: scale(1.1) !important; z-index: 100; }
+    .hanging-area { display: flex; flex-direction: column; gap: 60px; }
+    .clothesline { position: relative; height: 50px; border-bottom: 3px solid #c5c5c5; border-radius: 50%; }
+    .pin-container { position: absolute; inset: 0; display: flex; justify-content: space-around; align-items: flex-start; }
+    .pin { width: 130px; height: 150px; position: relative; top: -15px; display: grid; place-items: start center; padding-top: 30px; }
+    .pin:before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 14px; height: 30px; background-color: #e4c09a; border: 2px solid #c7a275; border-radius: 4px; box-shadow: inset 0 0 3px rgba(0,0,0,0.1); }
+    .pin.over { background-color: rgba(255, 215, 230, 0.5); border-radius: 10px; }
+    .pin .photo-item { position: static; transform: none !important; cursor: default; }
+    footer{ padding:50px 20px 80px; border-top: 1px solid var(--pink-soft); color:#5a5a5a; }
+    .foot{ max-width: var(--maxw); margin:0 auto; display:grid; grid-template-columns: 1.2fr 1fr 1fr; gap:22px; }
+    .foot .brand{ justify-self:flex-start; }
+    .foot a{ color:inherit; text-decoration:none; }
+    .reveal{ opacity:0; transform: translateY(24px) scale(.98); }
+    .reveal.show{ opacity:1; transform:none; transition: opacity .7s ease, transform .7s ease; }
+    @keyframes float{ 0%,100%{ transform: translateY(0) scale(1);} 50%{ transform: translateY(-16px) scale(1.02);} }
+    /* ===== AUDIO PLAYER STYLES ===== */
+    .audio-player {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 120;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,250,252,0.9));
+      border: 1px solid rgba(255,111,163,0.12);
+      box-shadow: 0 12px 30px rgba(255,45,120,0.08);
+      padding: 10px 14px;
+      border-radius: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      min-width: 260px;
+      max-width: 360px;
+      backdrop-filter: blur(6px);
+      font-size: 14px;
+    }
+    .audio-player .controls { display:flex; gap:8px; align-items:center; }
+    .ap-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--pink), var(--hot-pink));
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+    .ap-btn.ghost {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid rgba(255,111,163,0.12);
+      box-shadow: none;
+    }
+    .ap-progress {
+      height: 8px;
+      background: rgba(255,111,163,0.08);
+      border-radius: 8px;
+      width: 140px;
+      position: relative;
+      cursor: pointer;
+    }
+    .ap-progress .bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--hot-pink), var(--pink));
+    }
+    .ap-time { font-size: 12px; color: var(--muted); min-width: 60px; text-align: right; }
+    .ap-volume { display:flex; gap:6px; align-items:center; }
+    .ap-volume input[type="range"] { width: 70px; }
+    .ap-label { font-size:13px; color:var(--muted); margin-right:6px; }
+    @media (max-width: 640px) {
+      .audio-player { right: 12px; left: 12px; bottom: 16px; max-width: none; justify-content: center; }
+      .ap-progress { width: 120px; }
+      .ap-volume input[type="range"] { width: 56px; }
+    }
+    @media (max-width: 420px) {
+      .ap-time { display:none; }
+    }
+    /* ===== END AUDIO PLAYER STYLES ===== */
+    @media (max-width: 1024px){ .hero{ grid-template-columns: 1fr; gap:28px; padding-top:60px; } .hero-card{ order:-1; } .grid{ grid-template-columns: 1fr 1fr; } .foot{ grid-template-columns: 1fr 1fr; } .puzzle-area.active { flex-direction: column; align-items: center; } }
+    @media (max-width: 768px){ .gallery-game-container { grid-template-columns: 1fr; } .photo-box-area { margin-bottom: 40px; } .hanging-area { margin-top: 100px; } }
+    @media (max-width: 640px){ .nav ul{ display:none; } .hero{ padding: 56px 16px 40px; } .grid{ grid-template-columns: 1fr; } .foot{ grid-template-columns: 1fr; text-align:center; } }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute;"><defs><clipPath id="puzz-0"><path d="M0,0 H80 A20,20 0 0,0 100,20 V100 H20 A20,20 0 0,0 0,80 V0 Z"></path></clipPath><clipPath id="puzz-1"><path d="M0,20 A20,20 0 0,1 20,0 H80 A20,20 0 0,0 100,20 V100 H0 V20 Z"></path></clipPath><clipPath id="puzz-2"><path d="M0,20 A20,20 0 0,1 20,0 H100 V80 A20,20 0 0,0 80,100 H0 V20 Z"></path></clipPath><clipPath id="puzz-3"><path d="M0,0 H80 A20,20 0 0,1 100,20 V80 A20,20 0 0,0 80,100 H0 V0 Z"></path></clipPath><clipPath id="puzz-4"><path d="M0,20 A20,20 0 0,1 20,0 H80 A20,20 0 0,1 100,20 V80 A20,20 0 0,0 80,100 H20 A20,20 0 0,0 0,80 V20 Z"></path></clipPath><clipPath id="puzz-5"><path d="M0,0 H100 V80 A20,20 0 0,1 80,100 H20 A20,20 0 0,1 0,80 V0 Z"></path></clipPath><clipPath id="puzz-6"><path d="M0,0 H80 A20,20 0 0,1 100,20 V100 H20 A20,20 0 0,1 0,80 V0 Z"></path></clipPath><clipPath id="puzz-7"><path d="M0,20 A20,20 0 0,0 20,0 H100 V100 H0 V20 Z"></path></clipPath><clipPath id="puzz-8"><path d="M0,0 H100 V80 A20,20 0 0,1 80,100 H0 V0 Z"></path></clipPath></defs></svg>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="nav-wrap">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>Untuk Mu CahyaKu</span>
+      </div>
+      <ul>
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#harga">Puzzle</a></li>
+        <li><a href="#galeri-kenangan">Galeri</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="reveal">
+      <h1>Haloo Sayanggkuu, <br/>Selamat Hari Girlfriend Sedunia yaaa.</h1>
+      <p>Akuu membuat website ini penuh dengan rasa semangat dan website ini sangat special buat kamu karena baru ini aku mengeluarkan semua skill membuat web ini karena website ini dibuat dengan seluruh bahasa pemograman hihihi, ayo kamu jelajahi website buatan aku ya sayang, semoga kamu suka ya cantikkk.</p>
+      <div class="btns">
+        <a class="btn primary" href="#showcase" aria-label="Lihat demo">Klik Tombol Ini Sayanggg
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn ghost" href="#fitur">Lihat Fitur Yang Aku Buat Yuk</a>
+      </div>
+    </div>
+    <div class="hero-card reveal" id="tilt">
+      <span class="tag">Ini Adalah Orang Yang Paling Aku Sayang</span>
+      <div class="glowing-photo-wrapper">
+        <img src="profile.jpg" alt="Foto spesial untukmu">
+      </div>
+    </div>
+  </header>
+
+  <section id="fitur">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">Fitur Yang Pertama Ini Dia hihihi</span>
+        <h2 class="sec-title">Kamu Mau Liat Hal Apa Yang Kamu Suka? hihihi</h2>
+        <p class="sec-desc">Kamu liat ya ini semua hal yang kamu suka selama sama aku dan yang aku tau hihihi, maaf ya kalo ada hal yang kamu suka tapi tidak tercantum disini.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal"><div class="icon">📸</div><h3>Take A Picture</h3><p>Kamu suka sekali Foto-Foto/Selfie hihih.</p></article>
+        <article class="card reveal"><div class="icon">💸</div><h3>Money</h3><p>Yang pasti kamu suka uang hihihi, karena kamu pasti kalo ada uang kamu jajan kue yang kamu suka hihihi.</p></article>
+        <article class="card reveal"><div class="icon">🎞️</div><h3>Creating Video</h3><p>Kamu sebenarnya suka sekali bikin video joget-joget atau seperti bikin video gitu, cuman aku larang hihihi, kamu boleh bikin video seperti itu tapi nunggu aku ada disisi kamu ya cantikkuuhh hihihi.</p></article>
+        <article class="card reveal"><div class="icon">🧊</div><h3>Ice Cube</h3><p>Kamu suka banget mamamin es batu, kalo ada seikit aja es batu pasti kamu mamamin hihihi.</p></article>
+        <article class="card reveal"><div class="icon">🫂</div><h3>Love Me</h3><p>Yang terakhir yang pasti kamu suka aku hihihi, Selalu bersama ya sayangkuh.</p></article>
+        <article class="card reveal"><div class="icon">🏳️‍🚩</div><h3>Color</h3><p>Kamu suka warna pink hihihi, apa-apa semuanya warna pink, kalo aku sih suka kamu hihihi.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase" class="showcase">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">This Your Name HIHIHI</span>
+        <h2 class="sec-title">Ini Adalah Namamu Yang Sangat Indah</h2>
+        <p class="sec-desc">Jangan dislide ya cintahhkuhhh kamuu ituu nantiii bergeserr sendiriii.</p>
+      </div>
+      <div class="carousel reveal" aria-roledescription="carousel">
+        <div class="track" id="track">
+          <div class="slide s1">ANIS</div>
+          <div class="slide s2">CAHYA</div>
+          <div class="slide s3">DEWI</div>
+        </div>
+      </div>
+      <div class="dots" id="dots" aria-label="Navigasi slide"></div>
+    </div>
+  </section>
+
+  <section id="harga">
+    <div class="wrap" id="puzzle-section">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">Sebuah Game Spesial</span>
+        <h2 class="sec-title">Satukan Potongan Hati Kita 💖</h2>
+        <p class="sec-desc">Klik tombol di bawah untuk memulai permainan puzzle. Susun potongan gambar untuk melihat kejutan manisnya!</p>
+      </div>
+      <div style="text-align: center;">
+        <button id="start-puzzle-btn">Mulai Main Puzzle!</button>
+        <div id="puzzle-area" class="puzzle-area reveal">
+          <div class="puzzle-pieces-wrapper"><h3>Potongan Puzzle</h3><div id="pieces-container"></div></div>
+          <div class="puzzle-board-wrapper"><h3>Papan Puzzle</h3><div id="board"></div></div>
+        </div>
+        <button id="give-up-btn">Menyerah</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="congrats-modal" class="modal"><div class="modal-content"><h2>Congratulations! 🥳</h2><p>Yeyy, kamu berhasil menyatukan puzzle kita! <br/> I Love You Sayanggg ❤️</p><button id="play-again-btn" class="modal-btn">Main Lagi</button></div></div>
+  <div id="give-up-modal" class="modal"><div class="modal-content"><h2>Yah, Menyerah... 😥</h2><p>Jangan sedih, kamu bisa coba lagi kapan saja!</p><button id="try-again-btn" class="modal-btn">Coba Lagi</button></div></div>
+
+  <section id="galeri-kenangan">
+    <div class="wrap">
+        <div class="sec-head reveal">
+            <span class="sec-eyebrow">Galeri Foto" Kita</span>
+            <h2 class="sec-title">Ayo Gantung Dan Rapihkan Foto" Kita 📸</h2>
+            <p class="sec-desc">Ambil foto-foto dari dalam kotak dan gantungkan di tali jemurannya hihihi.</p>
+        </div>
+        <div class="gallery-game-container reveal">
+            <div class="photo-box-area"><div class="photo-box" id="photo-box-container"></div><div class="photo-box-label">Isi Kotak Ini</div></div>
+            <div class="hanging-area"><div class="clothesline"><div class="pin-container" id="line1"></div></div><div class="clothesline"><div class="pin-container" id="line2"></div></div></div>
+        </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div class="brand"><div class="logo"></div><span>I LOVE YOU SAYANG</span></div>
+      <div><strong>Menu</strong><div style="height:10px"></div><div style="display:grid; gap:8px"><a href="#fitur">Fitur</a><a href="#showcase">Showcase</a><a href="#harga">Puzzle</a><a href="#galeri-kenangan">Galeri</a></div></div>
+      <div><strong>Kontak</strong><div style="height:10px"></div><div style="display:grid; gap:8px"><a href="mailto:hello@pinksoft.id">aniscahyadewi4@gmail.com</a><a href="#">Instagram</a><a href="#">Twitter/X</a></div></div>
+    </div>
+  </footer>
+
+  <!-- ===== BACKGROUND AUDIO (hidden native element) =====
+       Ganti 'song.mp3' dengan file audio kamu (letakkan pada folder yang sama).
+       Disarankan menambahkan versi .ogg untuk kompatibilitas.
+  -->
+  <audio id="bg-audio" preload="auto" loop>
+    <source src="sound.mp3" type="audio/mpeg">
+    <source src="sound.mp3" type="audio/ogg">
+    <!-- Jika browser tidak mendukung audio, tampilkan fallback text -->
+    Browser Anda tidak mendukung elemen audio.
+  </audio>
+
+  <!-- ===== VISIBLE AUDIO PLAYER UI ===== -->
+  <div class="audio-player" id="audio-player" aria-label="Pemutar musik">
+    <div class="controls">
+      <button class="ap-btn" id="ap-play" aria-pressed="false" aria-label="Play/Pause (Spasi)">Play</button>
+      <button class="ap-btn ghost" id="ap-mute" aria-pressed="false" aria-label="Mute/Unmute">🔈</button>
+    </div>
+    <div class="ap-progress" id="ap-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" aria-label="Progress lagu">
+      <div class="bar" id="ap-bar"></div>
+    </div>
+    <div class="ap-time" id="ap-time">0:00</div>
+    <div class="ap-volume">
+      <span class="ap-label">Vol</span>
+      <input id="ap-volume" type="range" min="0" max="1" step="0.01" aria-label="Volume" />
+    </div>
+  </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    // ===== GENERAL SCRIPTS (tetap seperti semula) =====
+    const progress = document.getElementById('progress');
+    const setProgress = () => {
+        const h = document.documentElement;
+        const st = h.scrollTop || document.body.scrollTop;
+        const sh = h.scrollHeight - h.clientHeight;
+        const p = (st / sh) * 100;
+        progress.style.width = p + '%';
+    };
+    document.addEventListener('scroll', setProgress, { passive: true });
+    setProgress();
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const tilt = document.getElementById('tilt');
+    if (tilt) {
+        let rect;
+        const onMove = (e) => {
+            rect = rect || tilt.getBoundingClientRect();
+            const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+            const rx = ((y / rect.height) - .5) * -8;
+            const ry = ((x / rect.width) - .5) * 12;
+            tilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        };
+        const reset = () => tilt.style.transform = '';
+        tilt.addEventListener('mousemove', onMove);
+        tilt.addEventListener('mouseleave', reset);
+    }
+
+    const track = document.getElementById('track');
+    if (track) {
+        const slides = Array.from(track.children);
+        const dots = document.getElementById('dots');
+        let idx = 0, timer;
+        const makeDots = () => {
+            slides.forEach((_, i) => {
+                const d = document.createElement('button');
+                d.className = 'dot' + (i === 0 ? ' active' : '');
+                d.setAttribute('aria-label', `Pergi ke slide ${i + 1}`);
+                d.addEventListener('click', () => go(i, true));
+                dots.appendChild(d);
+            });
+        };
+        const updateDots = () => dots.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+        const go = (i, user = false) => {
+            idx = (i + slides.length) % slides.length;
+            track.style.transform = `translateX(-${idx * 100}%)`;
+            updateDots();
+            if (user) { restart(); }
+        };
+        const next = () => go(idx + 1);
+        const start = () => { timer = setInterval(next, 3500); };
+        const stop = () => clearInterval(timer);
+        const restart = () => { stop(); start(); };
+        makeDots();
+        start();
+        track.addEventListener('pointerdown', stop);
+        track.addEventListener('pointerup', start);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const id = a.getAttribute('href').slice(1);
+            const target = document.getElementById(id);
+            if (target) {
+                target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
+                setTimeout(() => target.removeAttribute('tabindex'), 1000);
+            }
+        });
+    });
+
+    // ===== PUZZLE GAME SCRIPT (sama seperti aslinya) =====
+    const puzzleImage = 'puzzle.jpg';
+    const rows = 3, cols = 3, pieceCount = rows * cols, pieceSize = 100;
+    const startBtn = document.getElementById('start-puzzle-btn');
+    const giveUpBtn = document.getElementById('give-up-btn');
+    const puzzleArea = document.getElementById('puzzle-area');
+    const piecesContainer = document.getElementById('pieces-container');
+    const board = document.getElementById('board');
+    const congratsModal = document.getElementById('congrats-modal');
+    const giveUpModal = document.getElementById('give-up-modal');
+    const playAgainBtn = document.getElementById('play-again-btn');
+    const tryAgainBtn = document.getElementById('try-again-btn');
+    let puzzleDraggedPiece = null;
+
+    function createPuzzle() {
+        piecesContainer.innerHTML = '';
+        board.innerHTML = '';
+        let pieces = [];
+        for (let i = 0; i < pieceCount; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'puzzle-piece';
+            piece.draggable = true;
+            piece.dataset.id = i;
+            piece.style.clipPath = `url(#puzz-${i})`;
+            const img = document.createElement('img');
+            img.src = puzzleImage;
+            const row = Math.floor(i / cols), col = i % cols;
+            img.style.transform = `translate(-${col * pieceSize}px, -${row * pieceSize}px)`;
+            piece.appendChild(img);
+            pieces.push(piece);
+        }
+        pieces.sort(() => Math.random() - 0.5).forEach(p => piecesContainer.appendChild(p));
+        for (let i = 0; i < pieceCount; i++) {
+            const placeholder = document.createElement('div');
+            placeholder.className = 'placeholder';
+            placeholder.dataset.id = i;
+            board.appendChild(placeholder);
+        }
+        addPuzzleDragListeners();
+    }
+
+    function addPuzzleDragListeners() {
+        document.querySelectorAll('#puzzle-area .puzzle-piece').forEach(p => {
+            p.addEventListener('dragstart', puzzleDragStart);
+            p.addEventListener('dragend', puzzleDragEnd);
+        });
+        document.querySelectorAll('#puzzle-area .placeholder').forEach(p => {
+            p.addEventListener('dragover', puzzleDragOver);
+            p.addEventListener('dragenter', puzzleDragEnter);
+            p.addEventListener('dragleave', puzzleDragLeave);
+            p.addEventListener('drop', puzzleDragDrop);
+        });
+    }
+
+    function puzzleDragStart(e) {
+        puzzleDraggedPiece = this;
+        e.dataTransfer.setData('text/plain', this.dataset.id);
+        setTimeout(() => this.classList.add('dragging'), 0);
+    }
+    function puzzleDragEnd() { this.classList.remove('dragging'); }
+    function puzzleDragOver(e) { e.preventDefault(); }
+    function puzzleDragEnter(e) { e.preventDefault(); this.classList.add('over'); }
+    function puzzleDragLeave() { this.classList.remove('over'); }
+    function puzzleDragDrop() {
+        this.classList.remove('over');
+        if (this.dataset.id === puzzleDraggedPiece.dataset.id) {
+            this.appendChild(puzzleDraggedPiece);
+            puzzleDraggedPiece.draggable = false;
+            checkWin();
+        }
+    }
+    function checkWin() {
+        if (board && board.querySelectorAll('.puzzle-piece').length === pieceCount) {
+            setTimeout(() => {
+                congratsModal.style.display = 'flex';
+            }, 300);
+        }
+    }
+    function startGame() {
+        puzzleArea.classList.add('active');
+        startBtn.style.display = 'none';
+        giveUpBtn.style.display = 'inline-block';
+        createPuzzle();
+    }
+    function resetGame() {
+        congratsModal.style.display = 'none';
+        giveUpModal.style.display = 'none';
+        startGame();
+    }
+    function giveUp() {
+        puzzleArea.classList.remove('active');
+        giveUpBtn.style.display = 'none';
+        startBtn.style.display = 'inline-block';
+        giveUpModal.style.display = 'flex';
+    }
+
+    if(startBtn) startBtn.addEventListener('click', startGame);
+    if(giveUpBtn) giveUpBtn.addEventListener('click', giveUp);
+    if(playAgainBtn) playAgainBtn.addEventListener('click', resetGame);
+    if(tryAgainBtn) tryAgainBtn.addEventListener('click', resetGame);
+
+    // ===== PHOTO GALLERY GAME SCRIPT (sama) =====
+    const photoFiles = [
+        '1.jpg', '2.jpg', '3.jpg',
+        '4.jpg', '5.jpg', '6.jpg'
+    ];
+    const photoBoxContainer = document.getElementById('photo-box-container');
+    const pinContainers = document.querySelectorAll('.pin-container');
+    let galleryDraggedPhoto = null;
+
+    function initializeGallery() {
+        if (!photoBoxContainer) return;
+        photoBoxContainer.innerHTML = '';
+        pinContainers.forEach(line => line.innerHTML = '');
+
+        pinContainers.forEach(line => {
+            for (let i = 0; i < 3; i++) {
+                const pin = document.createElement('div');
+                pin.classList.add('pin');
+                line.appendChild(pin);
+            }
+        });
+
+        photoFiles.forEach((file, index) => {
+            const photoItem = document.createElement('div');
+            photoItem.classList.add('photo-item');
+            photoItem.draggable = true;
+            photoItem.dataset.id = `photo-${index}`;
+            const photoImg = document.createElement('div');
+            photoImg.classList.add('photo-img');
+            photoImg.style.backgroundImage = `url('${file}')`;
+            photoItem.appendChild(photoImg);
+            photoItem.style.transform = `rotate(${(Math.random() - 0.5) * 20}deg) translate(${(Math.random() - 0.5) * 15}px, ${(Math.random() - 0.5) * 15}px)`;
+            photoBoxContainer.appendChild(photoItem);
+        });
+        addGalleryDragListeners();
+    }
+
+    function addGalleryDragListeners() {
+        document.querySelectorAll('#galeri-kenangan .photo-item').forEach(item => {
+            item.addEventListener('dragstart', galleryDragStart);
+            item.addEventListener('dragend', galleryDragEnd);
+        });
+        document.querySelectorAll('#galeri-kenangan .pin').forEach(pin => {
+            pin.addEventListener('dragover', galleryDragOver);
+            pin.addEventListener('dragenter', galleryDragEnter);
+            pin.addEventListener('dragleave', galleryDragLeave);
+            pin.addEventListener('drop', galleryDrop);
+        });
+    }
+
+    function galleryDragStart(e) {
+        galleryDraggedPhoto = this;
+        setTimeout(() => this.classList.add('dragging'), 0);
+    }
+    function galleryDragEnd() { this.classList.remove('dragging'); }
+    function galleryDragOver(e) {
+        e.preventDefault();
+        if (!this.hasChildNodes()) { this.classList.add('over'); }
+    }
+    function galleryDragEnter(e) {
+        e.preventDefault();
+        if (!this.hasChildNodes()) { this.classList.add('over'); }
+    }
+    function galleryDragLeave() { this.classList.remove('over'); }
+    function galleryDrop(e) {
+        e.preventDefault();
+        this.classList.remove('over');
+        if (!this.hasChildNodes()) {
+            this.appendChild(galleryDraggedPhoto);
+        }
+    }
+
+    initializeGallery();
+
+    // ===== AUDIO PLAYER SCRIPT (DITAMBAHKAN) =====
+    (function setupAudioPlayer(){
+      const audio = document.getElementById('bg-audio');
+      const playBtn = document.getElementById('ap-play');
+      const muteBtn = document.getElementById('ap-mute');
+      const volRange = document.getElementById('ap-volume');
+      const progressWrap = document.getElementById('ap-progress');
+      const progressBar = document.getElementById('ap-bar');
+      const timeLabel = document.getElementById('ap-time');
+
+      // load saved preferences
+      const savedVol = localStorage.getItem('pinksoft_vol');
+      const savedMuted = localStorage.getItem('pinksoft_muted');
+      const savedPlaying = localStorage.getItem('pinksoft_playing');
+
+      audio.volume = savedVol !== null ? parseFloat(savedVol) : 0.6;
+      volRange.value = audio.volume;
+      audio.muted = savedMuted === 'true';
+      updateMuteButton();
+
+      // Sync UI initial state
+      function updatePlayLabel(){
+        playBtn.textContent = audio.paused ? 'Play' : 'Pause';
+        playBtn.setAttribute('aria-pressed', String(!audio.paused));
+      }
+      function updateMuteButton(){
+        muteBtn.textContent = audio.muted ? '🔇' : '🔈';
+        muteBtn.setAttribute('aria-pressed', String(audio.muted));
+      }
+      function formatTime(sec){
+        if (!isFinite(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      // update time/progress
+      audio.addEventListener('timeupdate', () => {
+        const pct = (audio.currentTime / (audio.duration || 1)) * 100;
+        progressBar.style.width = pct + '%';
+        progressWrap.setAttribute('aria-valuenow', String(Math.round(pct)));
+        timeLabel.textContent = `${formatTime(audio.currentTime)} / ${isFinite(audio.duration) ? formatTime(audio.duration) : '0:00'}`;
+      });
+
+      audio.addEventListener('ended', () => {
+        // since loop is on, ended might not fire; keep for safety
+        updatePlayLabel();
+      });
+
+      // Play / Pause button
+      playBtn.addEventListener('click', async () => {
+        try {
+          if (audio.paused) {
+            await audio.play();
+            localStorage.setItem('pinksoft_playing', 'true');
+          } else {
+            audio.pause();
+            localStorage.setItem('pinksoft_playing', 'false');
+          }
+        } catch (err) {
+          // play may be blocked until user interacts; ignore
+          console.warn('Audio play blocked:', err);
+        }
+        updatePlayLabel();
+      });
+
+      // Mute / Unmute
+      muteBtn.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+        updateMuteButton();
+        localStorage.setItem('pinksoft_muted', String(audio.muted));
+      });
+
+      // Volume slider
+      volRange.addEventListener('input', () => {
+        audio.volume = parseFloat(volRange.value);
+        localStorage.setItem('pinksoft_vol', String(audio.volume));
+        if (audio.volume === 0) {
+          audio.muted = true;
+        } else if (audio.muted) {
+          audio.muted = false;
+        }
+        updateMuteButton();
+      });
+
+      // Seek on progress click
+      progressWrap.addEventListener('click', (e) => {
+        const rect = progressWrap.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const pct = Math.max(0, Math.min(1, x / rect.width));
+        audio.currentTime = (audio.duration || 0) * pct;
+      });
+
+      // keyboard shortcuts when focus inside player
+      document.getElementById('audio-player').addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          playBtn.click();
+        } else if (e.key.toLowerCase() === 'm') {
+          muteBtn.click();
+        }
+      });
+
+      // Attempt to auto-play if user previously set to play (will only work after interaction)
+      if (savedPlaying === 'true') {
+        // try to play — may be blocked until user interaction
+        audio.play().catch(() => {});
+      }
+
+      // update initial UI state
+      updatePlayLabel();
+      updateMuteButton();
+      timeLabel.textContent = '0:00';
+
+      // Accessibility: focusable progress
+      progressWrap.addEventListener('keydown', (e) => {
+        const step = 5; // seconds
+        if (!audio.duration) return;
+        if (e.key === 'ArrowLeft') {
+          audio.currentTime = Math.max(0, audio.currentTime - step);
+        } else if (e.key === 'ArrowRight') {
+          audio.currentTime = Math.min(audio.duration, audio.currentTime + step);
+        }
+      });
+
+      // pause audio when page hidden to save resources (optional)
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !audio.paused) {
+          audio.pause();
+        } else {
+          // do not auto-resume to avoid surprising user
+        }
+        updatePlayLabel();
+      });
+
+    })();
+    // ===== END AUDIO PLAYER SCRIPT =====
+
+  });
+</script>
+</body>
+</html>
